@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taatshala | বাংলাদেশি ফ্যাশন</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5EFE6;
+    --deep: #1A0A00;
+    --rust: #C84B31;
+    --gold: #D4A843;
+    --muted: #7A6152;
+    --light: #FAF7F2;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Hind Siliguri', sans-serif;
+    background: var(--light);
+    color: var(--deep);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--deep);
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+  }
+  .logo span { color: var(--cream); font-style: italic; font-size: 0.9rem; display: block; letter-spacing: 4px; }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul a { color: var(--cream); text-decoration: none; font-size: 0.95rem; opacity: 0.85; transition: opacity 0.2s; }
+  nav ul a:hover { opacity: 1; color: var(--gold); }
+  .cart-btn {
+    background: var(--rust);
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s;
+  }
+  .cart-btn:hover { background: #a83a22; }
+  .cart-count {
+    background: var(--gold);
+    color: var(--deep);
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--deep);
+    min-height: 88vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(196,75,49,0.15) 0%, transparent 70%);
+  }
+  .hero-text {
+    padding: 10% 8% 10% 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 2;
+  }
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    width: fit-content;
+    animation: fadeUp 0.8s ease forwards;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.8rem;
+    color: var(--cream);
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero h1 em { color: var(--gold); font-style: italic; }
+  .hero p {
+    color: rgba(245,239,230,0.65);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .hero-btns { display: flex; gap: 1rem; animation: fadeUp 0.8s 0.6s ease both; }
+  .btn-primary {
+    background: var(--rust);
+    color: white;
+    padding: 14px 32px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .btn-primary:hover { background: #a83a22; transform: translateY(-2px); }
+  .btn-outline {
+    border: 1px solid rgba(245,239,230,0.4);
+    color: var(--cream);
+    padding: 14px 32px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+  .hero-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+  .hero-visual-inner {
+    width: 380px;
+    height: 520px;
+    background: linear-gradient(145deg, rgba(212,168,67,0.12), rgba(196,75,49,0.08));
+    border: 1px solid rgba(212,168,67,0.25);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 6rem;
+    flex-direction: column;
+    gap: 1rem;
+    animation: float 4s ease-in-out infinite;
+  }
+  .hero-visual-inner p {
+    font-size: 1rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    animation: none !important;
+    opacity: 1 !important;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+
+  /* STATS */
+  .stats {
+    background: var(--rust);
+    padding: 2rem 5%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .stat { text-align: center; color: white; }
+  .stat strong { display: block; font-size: 2rem; font-family: 'Playfair Display', serif; }
+  .stat span { font-size: 0.85rem; opacity: 0.85; }
+
+  /* PRODUCTS */
+  .section { padding: 6rem 5%; }
+  .section-header { text-align: center; margin-bottom: 3.5rem; }
+  .section-label {
+    color: var(--rust);
+    font-size: 0.8rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--deep);
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+  .product-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+  .product-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
+  .product-img {
+    height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-img.p1 { background: linear-gradient(135deg, #f8e8d0, #e8c8a0); }
+  .product-img.p2 { background: linear-gradient(135deg, #d0e8f0, #a0c8e0); }
+  .product-img.p3 { background: linear-gradient(135deg, #f0d0e0, #e0a0c0); }
+  .product-img.p4 { background: linear-gradient(135deg, #d8f0d0, #a8e0a8); }
+  .product-img.p5 { background: linear-gradient(135deg, #f0e0d0, #e0c0a0); }
+  .product-img.p6 { background: linear-gradient(135deg, #e0d0f0, #c0a0e0); }
+  .badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--rust);
+    color: white;
+    font-size: 0.7rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+  .badge.new { background: #2a9d5c; }
+  .product-info { padding: 1.25rem; }
+  .product-info h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.3rem; color: var(--deep); }
+  .product-info .category { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.75rem; }
+  .product-bottom { display: flex; align-items: center; justify-content: space-between; }
+  .price { font-size: 1.2rem; font-weight: 700; color: var(--rust); }
+  .price span { font-size: 0.85rem; color: var(--muted); font-weight: 400; text-decoration: line-through; margin-left: 6px; }
+  .add-btn {
+    background: var(--deep);
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 0.85rem;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .add-btn:hover { background: var(--rust); transform: scale(1.05); }
+
+  /* HOW TO ORDER */
+  .how-section { background: var(--cream); }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; }
+  .step {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+  }
+  .step:hover { transform: translateY(-4px); }
+  .step-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .step-num {
+    width: 32px; height: 32px;
+    background: var(--rust);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; font-weight: 700;
+    margin: 0 auto 1rem;
+  }
+  .step h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .step p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+
+  /* PAYMENT */
+  .payment-section { background: var(--deep); padding: 5rem 5%; text-align: center; }
+  .payment-section h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--cream);
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+  }
+  .payment-section p { color: rgba(245,239,230,0.6); margin-bottom: 3rem; }
+  .payment-methods { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+  .pay-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 2rem 2.5rem;
+    min-width: 220px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .pay-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .pay-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .pay-card h3 { color: var(--gold); font-size: 1.1rem; margin-bottom: 0.5rem; }
+  .pay-card p { color: rgba(245,239,230,0.55); font-size: 0.85rem; line-height: 1.6; }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: white;
+    border-radius: 20px;
+    max-width: 520px;
+    width: 100%;
+    overflow: hidden;
+    animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes popIn { from{transform:scale(0.85);opacity:0} to{transform:scale(1);opacity:1} }
+  .modal-img {
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+  }
+  .modal-body { padding: 1.5rem 2rem 2rem; }
+  .modal-body h2 { font-size: 1.5rem; margin-bottom: 0.3rem; }
+  .modal-body .cat { color: var(--muted); font-size: 0.85rem; margin-bottom: 1rem; }
+  .modal-body .desc { color: #555; line-height: 1.8; font-size: 0.95rem; margin-bottom: 1.5rem; }
+  .modal-price { font-size: 1.8rem; font-weight: 700; color: var(--rust); margin-bottom: 1.5rem; }
+  .modal-actions { display: flex; gap: 1rem; }
+  .modal-actions .btn-primary { flex: 1; text-align: center; border: none; cursor: pointer; font-family: 'Hind Siliguri', sans-serif; }
+  .close-modal {
+    position: absolute;
+    top: 1rem; right: 1.5rem;
+    background: none; border: none;
+    font-size: 1.5rem; cursor: pointer;
+    color: var(--muted);
+    z-index: 10;
+  }
+
+  /* CART DRAWER */
+  .cart-drawer {
+    position: fixed;
+    top: 0; right: 0;
+    width: 380px;
+    height: 100vh;
+    background: white;
+    z-index: 1000;
+    transform: translateX(100%);
+    transition: transform 0.35s ease;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -8px 0 40px rgba(0,0,0,0.15);
+  }
+  .cart-drawer.open { transform: translateX(0); }
+  .cart-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .cart-header h3 { font-size: 1.2rem; font-weight: 700; }
+  .close-cart { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--muted); }
+  .cart-items { flex: 1; overflow-y: auto; padding: 1rem 1.5rem; }
+  .cart-item {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .cart-item-icon { font-size: 2rem; width: 60px; height: 60px; display:flex; align-items:center; justify-content:center; border-radius: 10px; background: var(--cream); }
+  .cart-item-info { flex: 1; }
+  .cart-item-info h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.25rem; }
+  .cart-item-info p { font-size: 0.85rem; color: var(--rust); font-weight: 600; }
+  .remove-item { background: none; border: none; color: #ccc; font-size: 1.1rem; cursor: pointer; transition: color 0.2s; }
+  .remove-item:hover { color: var(--rust); }
+  .cart-footer { padding: 1.5rem; border-top: 1px solid #eee; }
+  .cart-total { display:flex; justify-content:space-between; font-size:1.1rem; font-weight:700; margin-bottom:1.5rem; }
+  .empty-cart { text-align: center; padding: 3rem 1rem; color: var(--muted); }
+  .empty-cart div { font-size: 3rem; margin-bottom: 1rem; }
+
+  /* CHECKOUT MODAL */
+  .checkout-modal {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 1100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .checkout-modal.open { display: flex; }
+  .checkout-box {
+    background: white;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 480px;
+    padding: 2.5rem;
+    animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .checkout-box h2 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .checkout-box p { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--deep); margin-bottom: 0.4rem; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 10px;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--rust); }
+  .payment-tabs { display: flex; gap: 0.75rem; margin-bottom: 1.5rem; }
+  .pay-tab {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-weight: 600;
+    background: white;
+    transition: all 0.2s;
+  }
+  .pay-tab.active { border-color: var(--rust); background: #fff5f3; color: var(--rust); }
+  .pay-tab .tab-icon { display: block; font-size: 1.5rem; margin-bottom: 4px; }
+  .success-screen { text-align: center; padding: 1rem 0; display: none; }
+  .success-screen .check { font-size: 4rem; margin-bottom: 1rem; }
+  .success-screen h3 { font-size: 1.5rem; color: #2a9d5c; margin-bottom: 0.75rem; }
+  .success-screen p { color: var(--muted); line-height: 1.7; }
+
+  /* FOOTER */
+  footer {
+    background: var(--deep);
+    color: rgba(245,239,230,0.6);
+    padding: 4rem 5% 2rem;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand .logo { margin-bottom: 1rem; display: block; }
+  .footer-brand p { font-size: 0.9rem; line-height: 1.8; max-width: 280px; }
+  .footer-col h4 { color: var(--cream); font-size: 0.95rem; margin-bottom: 1rem; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.6rem; font-size: 0.875rem; }
+  .footer-col ul a { color: rgba(245,239,230,0.6); text-decoration: none; transition: color 0.2s; }
+  .footer-col ul a:hover { color: var(--gold); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; text-align: center; font-size: 0.8rem; }
+
+  @keyframes fadeUp { from{transform:translateY(24px);opacity:0} to{transform:translateY(0);opacity:1} }
+
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-text { padding: 4rem 6%; }
+    .hero h1 { font-size: 2.4rem; }
+    .hero-visual { display: none; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    nav ul { display: none; }
+    .cart-drawer { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    Taatshala
+    <span>TAATSHALA</span>
+  </div>
+  <ul>
+    <li><a href="#products">পণ্যসমূহ</a></li>
+    <li><a href="#how">অর্ডার করুন</a></li>
+    <li><a href="#payment">পেমেন্ট</a></li>
+    <li><a href="#contact">যোগাযোগ</a></li>
+  </ul>
+  <button class="cart-btn" onclick="toggleCart()">
+    🛒 কার্ট
+    <span class="cart-count" id="cartCount">0</span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-badge">নতুন কালেকশন ২০২৫</div>
+    <h1>বাংলার <em>ঐতিহ্য</em>,<br>আধুনিক ছাঁদে</h1>
+    <p>হাতে বোনা তাঁতের শাড়ি, সালোয়ার-কামিজ ও পাঞ্জাবি। একটি অর্ডারেই ঘরে পৌঁছে যাবে।</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">কেনাকাটা করুন</a>
+      <a href="#how" class="btn-outline">কীভাবে কাজ করে?</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-visual-inner">
+      🧵
+      <p>HANDCRAFTED</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><strong>১,২০০+</strong><span>সন্তুষ্ট গ্রাহক</span></div>
+  <div class="stat"><strong>৫০+</strong><span>ডিজাইন কালেকশন</span></div>
+  <div class="stat"><strong>২৪ ঘণ্টা</strong><span>কাস্টমার সাপোর্ট</span></div>
+  <div class="stat"><strong>৭ দিন</strong><span>রিটার্ন পলিসি</span></div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="section" id="products">
+  <div class="section-header">
+    <span class="section-label">আমাদের সংগ্রহ</span>
+    <h2>বিশেষ পণ্যসমূহ</h2>
+  </div>
+  <div class="products-grid" id="productGrid"></div>
+</section>
+
+<!-- HOW TO ORDER -->
+<section class="section how-section" id="how">
+  <div class="section-header">
+    <span class="section-label">সহজ প্রক্রিয়া</span>
+    <h2>কীভাবে অর্ডার করবেন</h2>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-icon">🛍️</div>
+      <div class="step-num">১</div>
+      <h3>পণ্য বাছুন</h3>
+      <p>আপনার পছন্দের পণ্যটি বেছে নিন এবং কার্টে যোগ করুন</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">📝</div>
+      <div class="step-num">২</div>
+      <h3>তথ্য দিন</h3>
+      <p>আপনার নাম, ঠিকানা ও ফোন নম্বর দিন</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">💳</div>
+      <div class="step-num">৩</div>
+      <h3>পেমেন্ট করুন</h3>
+      <p>বিকাশ/নগদ/রকেট বা ক্যাশ অন ডেলিভারি</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">🚚</div>
+      <div class="step-num">৪</div>
+      <h3>ঘরে পান</h3>
+      <p>৩–৫ কার্যদিবসের মধ্যে আপনার দরজায়</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENT -->
+<section class="payment-section" id="payment">
+  <h2>পেমেন্টের সুবিধা</h2>
+  <p>আপনার পছন্দমতো যেকোনো পদ্ধতিতে পেমেন্ট করুন</p>
+  <div class="payment-methods">
+    <div class="pay-card">
+      <div class="pay-icon">📱</div>
+      <h3>মোবাইল ব্যাংকিং</h3>
+      <p>বিকাশ, নগদ, রকেট — যেকোনো একটিতে সহজেই পেমেন্ট করুন</p>
+    </div>
+    <div class="pay-card">
+      <div class="pay-icon">🚚</div>
+      <h3>ক্যাশ অন ডেলিভারি</h3>
+      <p>পণ্য হাতে পাওয়ার পর টাকা দিন। কোনো ঝুঁকি নেই!</p>
+    </div>
+    <div class="pay-card">
+      <div class="pay-icon">🔒</div>
+      <h3>নিরাপদ লেনদেন</h3>
+      <p>আপনার তথ্য ও পেমেন্ট সম্পূর্ণ নিরাপদ ও সুরক্ষিত</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">Taatshala</span>
+      <p>বাংলার ঐতিহ্যবাহী হস্তশিল্পকে আধুনিক রূপ দিয়ে আপনার কাছে পৌঁছে দেওয়াই আমাদের লক্ষ্য।</p>
+    </div>
+    <div class="footer-col">
+      <h4>দ্রুত লিংক</h4>
+      <ul>
+        <li><a href="#products">পণ্যসমূহ</a></li>
+        <li><a href="#how">অর্ডার প্রক্রিয়া</a></li>
+        <li><a href="#payment">পেমেন্ট</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>যোগাযোগ</h4>
+      <ul>
+        <li>📞 01XXXXXXXXX</li>
+        <li>📧 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="8de4e3ebe2cdf9ece3f9fee5ece1eca3eee2e0">[email&#160;protected]</a></li>
+        <li>📍 ঢাকা, বাংলাদেশ</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© ২০২৫ Taatshala। সর্বস্বত্ব সংরক্ষিত।</p>
+  </div>
+</footer>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal" style="position:relative">
+    <button class="close-modal" onclick="closeModal()">✕</button>
+    <div class="modal-img" id="modalImg"></div>
+    <div class="modal-body">
+      <div class="cat" id="modalCat"></div>
+      <h2 id="modalName"></h2>
+      <p class="desc" id="modalDesc"></p>
+      <div class="modal-price" id="modalPrice"></div>
+      <div class="modal-actions">
+        <button class="btn-primary" onclick="addFromModal()" style="padding:14px 32px">🛒 কার্টে যোগ করুন</button>
+        <button class="btn-outline" onclick="closeModal()" style="padding:14px 24px; border:1.5px solid #ddd; border-radius:40px; cursor:pointer; font-family:'Hind Siliguri',sans-serif;">বন্ধ করুন</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CART DRAWER -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3>🛒 আপনার কার্ট</h3>
+    <button class="close-cart" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>মোট:</span>
+      <span id="cartTotal">৳ ০</span>
+    </div>
+    <button class="btn-primary" style="width:100%;text-align:center;border:none;cursor:pointer;font-family:'Hind Siliguri',sans-serif;padding:16px;font-size:1rem" onclick="openCheckout()">
+      অর্ডার করুন →
+    </button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="checkout-modal" id="checkoutModal">
+  <div class="checkout-box">
+    <div id="checkoutForm">
+      <h2>অর্ডার সম্পন্ন করুন</h2>
+      <p>আপনার তথ্য দিন ও পেমেন্ট পদ্ধতি বেছে নিন</p>
+
+      <div class="form-group">
+        <label>আপনার নাম *</label>
+        <input type="text" id="custName" placeholder="পুরো নাম লিখুন">
+      </div>
+      <div class="form-group">
+        <label>ফোন নম্বর *</label>
+        <input type="tel" id="custPhone" placeholder="01XXXXXXXXX">
+      </div>
+      <div class="form-group">
+        <label>ডেলিভারি ঠিকানা *</label>
+        <textarea id="custAddress" rows="3" placeholder="বাড়ি/ফ্ল্যাট নম্বর, রাস্তা, এলাকা, জেলা"></textarea>
+      </div>
+
+      <label style="font-size:0.85rem;font-weight:600;color:var(--deep);display:block;margin-bottom:0.75rem">পেমেন্ট পদ্ধতি *</label>
+      <div class="payment-tabs">
+        <button class="pay-tab active" onclick="selectPay('bkash',this)">
+          <span class="tab-icon">📱</span>বিকাশ/নগদ
+        </button>
+        <button class="pay-tab" onclick="selectPay('cod',this)">
+          <span class="tab-icon">🚚</span>ক্যাশ অন ডেলিভারি
+        </button>
+      </div>
+
+      <div id="bkashInfo" style="background:#fff5f3;border:1.5px solid #ffd0c8;border-radius:10px;padding:1rem;margin-bottom:1.5rem;font-size:0.9rem;line-height:1.8">
+        📱 <strong>বিকাশ/নগদ নম্বর:</strong> 01XXXXXXXXX<br>
+        অর্ডার করার পর এই নম্বরে Send Money করুন এবং ট্রানজেকশন ID আমাদের WhatsApp এ পাঠান।
+      </div>
+      <div id="codInfo" style="display:none;background:#f0fff5;border:1.5px solid #c0e8c8;border-radius:10px;padding:1rem;margin-bottom:1.5rem;font-size:0.9rem;line-height:1.8">
+        🚚 পণ্য পেলে ডেলিভারিম্যানকে টাকা দিন। অতিরিক্ত ডেলিভারি চার্জ: <strong>৳ ৬০-১২০</strong>
+      </div>
+
+      <div style="display:flex;gap:1rem">
+        <button class="btn-primary" style="flex:1;border:none;cursor:pointer;font-family:'Hind Siliguri',sans-serif;padding:16px;font-size:1rem" onclick="placeOrder()">
+          ✅ অর্ডার নিশ্চিত করুন
+        </button>
+        <button onclick="closeCheckout()" style="padding:16px 20px;border:1.5px solid #ddd;border-radius:40px;cursor:pointer;font-family:'Hind Siliguri',sans-serif;background:white">
+          বাতিল
+        </button>
+      </div>
+    </div>
+
+    <div class="success-screen" id="successScreen">
+      <div class="check">✅</div>
+      <h3>অর্ডার সফল হয়েছে!</h3>
+      <p>ধন্যবাদ! আপনার অর্ডারটি আমরা পেয়েছি। শীঘ্রই আপনার ফোনে কনফার্মেশন কল আসবে।<br><br>
+      ৩–৫ কার্যদিবসের মধ্যে পণ্য পৌঁছে যাবে। 🎉</p>
+      <br>
+      <button class="btn-primary" onclick="closeAll()" style="border:none;cursor:pointer;font-family:'Hind Siliguri',sans-serif;padding:14px 32px">ঠিক আছে</button>
+    </div>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const products = [
+  { id:1, name:"জামদানি শাড়ি", cat:"শাড়ি", price:2800, old:3500, icon:"🥻", bg:"p1", badge:"সেল", desc:"খাঁটি মসলিন সুতায় হাতে বোনা ঐতিহ্যবাহী জামদানি শাড়ি। বিয়ে বা যেকোনো অনুষ্ঠানে পরিধানযোগ্য। রং: লাল-সোনালি।" },
+  { id:2, name:"কটন সালোয়ার কামিজ", cat:"সালোয়ার-কামিজ", price:1200, old:null, icon:"👘", bg:"p2", badge:"নতুন", desc:"আরামদায়ক কটন কাপড়ে তৈরি সালোয়ার-কামিজ সেট। গরমে পরতে আদর্শ। থ্রি-পিস সেট।" },
+  { id:3, name:"সিল্ক পাঞ্জাবি", cat:"পাঞ্জাবি", price:950, old:1200, icon:"👔", bg:"p3", badge:"সেল", desc:"উচ্চমানের সিল্ক কাপড়ে তৈরি পাঞ্জাবি। ঈদ বা পূজার জন্য পারফেক্ট। সাইজ: S/M/L/XL।" },
+  { id:4, name:"খাদি কুর্তা", cat:"কুর্তা", price:680, old:null, icon:"🧥", bg:"p4", badge:null, desc:"দেশীয় খাদি কাপড়ে তৈরি স্টাইলিশ কুর্তা। ক্যাজুয়াল ও সেমিফর্মাল উভয়েই মানানসই।" },
+  { id:5, name:"বাটিক শাড়ি", cat:"শাড়ি", price:1500, old:1800, icon:"🌺", bg:"p5", badge:"সেল", desc:"হাতে বাটিক প্রিন্ট করা শাড়ি। রঙিন ডিজাইনে অনন্য। ৬ গজ ফুল শাড়ি।" },
+  { id:6, name:"লিনেন ফতুয়া", cat:"ফতুয়া", price:450, old:null, icon:"👕", bg:"p6", badge:"নতুন", desc:"হালকা লিনেন কাপড়ে তৈরি ফতুয়া। ক্যাজুয়াল পরিধানের জন্য সেরা পছন্দ।" },
+];
+
+let cart = [];
+let currentProduct = null;
+let selectedPayment = 'bkash';
+
+function renderProducts() {
+  const grid = document.getElementById('productGrid');
+  grid.innerHTML = products.map(p => `
+    <div class="product-card" onclick="openModal(${p.id})">
+      <div class="product-img ${p.bg}">
+        ${p.badge ? `<div class="badge${p.badge==='নতুন'?' new':''}">${p.badge}</div>` : ''}
+        ${p.icon}
+      </div>
+      <div class="product-info">
+        <div class="category">${p.cat}</div>
+        <h3>${p.name}</h3>
+        <div class="product-bottom">
+          <div class="price">৳ ${p.price.toLocaleString('bn-BD')}${p.old?`<span>৳ ${p.old}</span>`:''}</div>
+          <button class="add-btn" onclick="event.stopPropagation();addToCart(${p.id})">+ কার্টে</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openModal(id) {
+  currentProduct = products.find(p => p.id === id);
+  document.getElementById('modalImg').className = 'modal-img ' + currentProduct.bg;
+  document.getElementById('modalImg').innerHTML = currentProduct.icon;
+  document.getElementById('modalName').textContent = currentProduct.name;
+  document.getElementById('modalCat').textContent = currentProduct.cat;
+  document.getElementById('modalDesc').textContent = currentProduct.desc;
+  document.getElementById('modalPrice').innerHTML = `৳ ${currentProduct.price.toLocaleString('bn-BD')}${currentProduct.old ? ` <span style="font-size:1rem;font-weight:400;color:var(--muted);text-decoration:line-through">৳ ${currentProduct.old}</span>` : ''}`;
+  document.getElementById('productModal').classList.add('open');
+}
+
+function closeModal() { document.getElementById('productModal').classList.remove('open'); }
+
+function addFromModal() {
+  if (currentProduct) { addToCart(currentProduct.id); closeModal(); }
+}
+
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  const existing = cart.find(x => x.id === id);
+  if (existing) existing.qty++;
+  else cart.push({...p, qty: 1});
+  updateCart();
+  showCartNotif();
+}
+
+function updateCart() {
+  const count = cart.reduce((a, b) => a + b.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  const total = cart.reduce((a, b) => a + b.price * b.qty, 0);
+  document.getElementById('cartTotal').textContent = `৳ ${total.toLocaleString('bn-BD')}`;
+  const itemsEl = document.getElementById('cartItems');
+  if (cart.length === 0) {
+    itemsEl.innerHTML = `<div class="empty-cart"><div>🛒</div><p>কার্ট খালি আছে</p></div>`;
+  } else {
+    itemsEl.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <div class="cart-item-icon">${item.icon}</div>
+        <div class="cart-item-info">
+          <h4>${item.name} × ${item.qty}</h4>
+          <p>৳ ${(item.price * item.qty).toLocaleString('bn-BD')}</p>
+        </div>
+        <button class="remove-item" onclick="removeFromCart(${item.id})">✕</button>
+      </div>
+    `).join('');
+  }
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(x => x.id !== id);
+  updateCart();
+}
+
+function showCartNotif() {
+  const btn = document.querySelector('.cart-btn');
+  btn.style.background = '#2a9d5c';
+  setTimeout(() => btn.style.background = 'var(--rust)', 800);
+}
+
+function toggleCart() {
+  document.getElementById('cartDrawer').classList.toggle('open');
+}
+
+function openCheckout() {
+  if (cart.length === 0) { alert('কার্টে কোনো পণ্য নেই!'); return; }
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.getElementById('checkoutForm').style.display = 'block';
+  document.getElementById('successScreen').style.display = 'none';
+  document.getElementById('checkoutModal').classList.add('open');
+}
+
+function closeCheckout() { document.getElementById('checkoutModal').classList.remove('open'); }
+
+function selectPay(method, btn) {
+  selectedPayment = method;
+  document.querySelectorAll('.pay-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('bkashInfo').style.display = method === 'bkash' ? 'block' : 'none';
+  document.getElementById('codInfo').style.display = method === 'cod' ? 'block' : 'none';
+}
+
+async function placeOrder() {
+  const name = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  const address = document.getElementById('custAddress').value.trim();
+  if (!name || !phone || !address) { alert('সব তারকা (*) চিহ্নিত তথ্য পূরণ করুন'); return; }
+
+  // Telegram bot config — আপনার Token এখানে বসান
+  const BOT_TOKEN = '8655838100:AAGS3IfBsuRF-vZ2X3Zy6KaqOr9OSUd6Ap0';
+  const CHAT_ID = '1958655195';
+
+  const items = cart.map(i => `• ${i.name} × ${i.qty} = ৳${i.price * i.qty}`).join('\n');
+  const total = cart.reduce((a, b) => a + b.price * b.qty, 0);
+  const payMethod = selectedPayment === 'bkash' ? '📱 বিকাশ/নগদ' : '🚚 ক্যাশ অন ডেলিভারি';
+
+  const msg = `🛍️ নতুন অর্ডার! — Taatshala\n\n👤 নাম: ${name}\n📞 ফোন: ${phone}\n📍 ঠিকানা: ${address}\n\n🧾 পণ্য:\n${items}\n\n💰 মোট: ৳${total}\n💳 পেমেন্ট: ${payMethod}\n\n⏰ সময়: ${new Date().toLocaleString('bn-BD')}`;
+
+  try {
+    await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: CHAT_ID, text: msg })
+    });
+  } catch(e) { console.log('Telegram error:', e); }
+
+  document.getElementById('checkoutForm').style.display = 'none';
+  document.getElementById('successScreen').style.display = 'block';
+  cart = [];
+  updateCart();
+}
+
+function closeAll() {
+  document.getElementById('checkoutModal').classList.remove('open');
+}
+
+// Close modal on backdrop click
+document.getElementById('productModal').addEventListener('click', function(e) {
